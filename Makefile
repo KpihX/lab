@@ -6,7 +6,7 @@ SRC := src
 SCRIPTS := scripts
 PY := $(UV) run python
 KAGGLE := $(shell command -v kaggle 2>/dev/null || echo kaggle)
-KAGGLE_TIMEOUT ?= 3000
+KAGGLE_TIMEOUT ?= 5000
 NBS_LAB := nbs/lab
 NBS_COLAB := nbs/colab
 NBS_KAGGLE := nbs/kaggle
@@ -16,12 +16,49 @@ KERNEL_COLAB := ivannkamdem/colab
 KERNEL_KAGGLE := ivannkamdem/kaggle
 KERNEL_CIFAR := ivannkamdem/cnn-cifar10
 
+# Subfolder support (inspired by Academic labs Makefile)
+SUBDIR ?= tmp
+
+# Remote execution (campus X / any Host already in ssh.conf)
+SSH_TARGET      ?= raie.polytechnique.fr
+PROJECT_ROOT    := $(abspath .)
+REMOTE_REL      ?= $(patsubst $(HOME)/%,%,$(PROJECT_ROOT))
+JUPYTER_PORT    ?= 8889
+JUPYTER_TOKEN   ?= kpihx
+REMOTE_EXTRA    ?= cuda
+
 .PHONY: help sync sync-cpu sync-xpu sync-cuda kernel smoke check clean build push publish \
-	lab-push lab-pull colab-push colab-pull kaggle-push kaggle-pull cifar-push cifar-pull
+	lab-push lab-pull colab-push colab-pull kaggle-push kaggle-pull cifar-push cifar-pull \
+	rsync rkernel rtunnel tmp
 
 help:  ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*?##' $(MAKEFILE_LIST) | \
 	  awk 'BEGIN {FS = ":.*?## "}; {printf "  %-14s %s\n", $$1, $$2}'
+
+rsync: ## Sync this project to $(SSH_TARGET):~/$(REMOTE_REL)/ (mirrors path from $$HOME)
+	@echo "rsync → $(SSH_TARGET):$(REMOTE_REL)/"
+	@ssh "$(SSH_TARGET)" "mkdir -p '$(REMOTE_REL)'"
+	@rsync -az --delete \
+		--exclude .venv --exclude target --exclude node_modules --exclude __pycache__ \
+		--exclude .ruff_cache --exclude .pytest_cache --exclude dist \
+		./ "$(SSH_TARGET):$(REMOTE_REL)/"
+	@echo "rsync done → $(SSH_TARGET):$(REMOTE_REL)/"
+
+rkernel: ## Sync env on $(SSH_TARGET), then start Jupyter Lab in $(REMOTE_REL)/$(SUBDIR) (auto-creates subdir; default: tmp/)
+	@echo "rkernel → ssh -t $(SSH_TARGET)  (cd $(REMOTE_REL)$(if $(SUBDIR),/$(SUBDIR),), port $(JUPYTER_PORT), extra=$(REMOTE_EXTRA))"
+	@echo "Tip: run 'make rtunnel' in another tmux pane, then connect VS Code Jupyter to http://127.0.0.1:$(JUPYTER_PORT)"
+	@ssh -t "$(SSH_TARGET)" "export PATH=\"\$$HOME/bin:\$$HOME/.local/bin:\$$PATH\" && \
+		cd \"\$$HOME/$(REMOTE_REL)\" && \
+		uv sync --extra $(REMOTE_EXTRA) --python 3.12 && \
+		mkdir -p '$(SUBDIR)' && \
+		cd '$(SUBDIR)' && \
+		\"\$$HOME/$(REMOTE_REL)/.venv/bin/jupyter-lab\" --no-browser --port=$(JUPYTER_PORT) \
+			$(if $(JUPYTER_TOKEN),--IdentityProvider.token=$(JUPYTER_TOKEN),)"
+
+rtunnel: ## LocalForward $(JUPYTER_PORT) → $(SSH_TARGET) (attached/verbose; Ctrl+C stops; prefer a tmux pane)
+	@echo "rtunnel → ssh -N -v -L $(JUPYTER_PORT):localhost:$(JUPYTER_PORT) $(SSH_TARGET)"
+	@echo "Attached (not detached). Prefer: tmux split + make rtunnel. Ctrl+C tears the tunnel down."
+	@ssh -N -v -L "$(JUPYTER_PORT):localhost:$(JUPYTER_PORT)" "$(SSH_TARGET)"
 
 sync:  ## Base numerics only (numpy, scipy, matplotlib) + dev tools
 	@$(UV) sync
