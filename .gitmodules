@@ -1,0 +1,9 @@
+[submodule "assets/implementation-signatures-numeriques"]
+	path = assets/implementation-signatures-numeriques
+	url = git@github.com:KpihX/implementation-signatures-numeriques.git
+[submodule "assets/conversion-number-letters"]
+	path = assets/conversion-number-letters
+	url = git@github.com:KpihX/conversion-number-letters.git
+[submodule "assets/pseudo-writer"]
+	path = assets/pseudo-writer
+	url = git@github.com:KpihX/pseudo-writer.git

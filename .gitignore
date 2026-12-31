@@ -13,6 +13,9 @@ __pycache__/
 .pytest_cache/
 
 # Lab specific
-assets/
+assets/*
+!assets/implementation-signatures-numeriques
+!assets/conversion-number-letters
+!assets/pseudo-writer
 dist/
 refs/
