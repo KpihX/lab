@@ -7,3 +7,9 @@
 [submodule "assets/pseudo-writer"]
 	path = assets/pseudo-writer
 	url = git@github.com:KpihX/pseudo-writer.git
+[submodule "raw/problem-solving-map"]
+	path = raw/problem-solving-map
+	url = git@gitlab.com:kpihx-academic/k-x/problem-solving-map.git
+[submodule "raw/random-explorer"]
+	path = raw/random-explorer
+	url = git@gitlab.com:kpihx-academic/k-x/random-explorer.git
