@@ -22,6 +22,8 @@ from pathlib import Path
 QUEUE_PATH = Path("/home/kpihx/Labs/KpihX-Labs/Games/CODEX_QUEUE.json")
 LOG_DIR = Path("/var/tmp/codex-queue")
 LOG_DIR.mkdir(parents=True, exist_ok=True)
+EVENTS_PATH = LOG_DIR / "events.jsonl"
+NOTIFIER_SH = Path("/home/kpihx/.agents/libs/notif/notifier.sh")
 
 QUOTA_PATTERNS = re.compile(
     r"(rate.?limit|usage.?limit|quota|too many requests|429|try again in|resets? (?:at|in)|limit reached)",
@@ -43,6 +45,40 @@ def is_thread_lock_error(text: str) -> bool:
 def log(msg: str) -> None:
     ts = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     print(f"[{ts}] {msg}", flush=True)
+
+
+def emit_event(kind: str, task_id: str, detail: str = "", *, notify: bool = False) -> None:
+    rec = {
+        "ts": datetime.now().isoformat(timespec="seconds"),
+        "kind": kind,
+        "task_id": task_id,
+        "detail": detail[:1500],
+    }
+    try:
+        with EVENTS_PATH.open("a", encoding="utf-8") as ef:
+            ef.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            ef.flush()
+    except OSError:
+        pass
+    if notify and NOTIFIER_SH.is_file():
+        title = f"Codex Queue [{kind}] — {task_id}"
+        body = (detail or kind)[:300]
+        try:
+            subprocess.Popen(
+                [
+                    "bash",
+                    "-c",
+                    'source "$1" && notify_send "$2" "$3"',
+                    "_",
+                    str(NOTIFIER_SH),
+                    title,
+                    body,
+                ],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+        except OSError:
+            pass
 
 
 def load_queue() -> dict:
@@ -114,7 +150,15 @@ def run_task(cfg: dict, task: dict) -> str:
 
     if thread_id:
         addendum = task.get("addendum", "")
-        if task.get("attempts", 1) <= 1 and task.get("prompt"):
+        decision_answer = (task.get("decision_answer") or "").strip()
+        if decision_answer:
+            resume_msg = (
+                f"User answered your NEEDS_DECISION question:\n{decision_answer}\n\n"
+                "Continue executing the mission cleanly until 100% complete, verified, committed, and pushed."
+            )
+            task["decision_answer"] = ""
+            task.pop("decision_question", None)
+        elif task.get("attempts", 1) <= 1 and task.get("prompt"):
             resume_msg = task["prompt"]
         else:
             resume_msg = (
@@ -218,6 +262,12 @@ def run_task(cfg: dict, task: dict) -> str:
         )
         reset_locked_thread(cfg, task)
         return "thread_locked"
+    if "NEEDS_DECISION:" in last_text:
+        idx = last_text.index("NEEDS_DECISION:")
+        question = last_text[idx:].strip()
+        task["decision_question"] = question
+        log(f"Task '{tid}' requested user decision: {question[:200]}")
+        return "needs_decision"
     if "NEEDS_ELEVATION:" in last_text:
         log(f"Task '{tid}' requested human elevation!")
         return "needs_elevation"
@@ -263,10 +313,17 @@ def main() -> None:
         next_task["attempts"] = previous_attempts + 1
         next_task["last_started"] = datetime.now().isoformat(timespec="seconds")
         save_queue(cfg)
+        emit_event("started", next_task["id"], f"attempt={next_task['attempts']}")
 
         outcome = run_task(cfg, next_task)
         # Reload queue in case user/agent appended new tasks while Codex was running
         cfg = load_queue()
+        last_msg_path = LOG_DIR / f"{next_task['id']}.last.md"
+        last_summary = (
+            last_msg_path.read_text(encoding="utf-8", errors="ignore").strip()[:800]
+            if last_msg_path.is_file()
+            else ""
+        )
         for t in cfg.get("tasks", []):
             if t["id"] == next_task["id"]:
                 t["thread_id"] = next_task.get("thread_id")
@@ -284,15 +341,26 @@ def main() -> None:
                         )
                 else:
                     t["attempts"] = next_task["attempts"]
+                    t["decision_answer"] = ""
                     if outcome == "done":
                         t["status"] = "done"
+                        t.pop("decision_question", None)
+                        emit_event("done", t["id"], last_summary, notify=True)
+                    elif outcome == "needs_decision":
+                        t["status"] = "needs_decision"
+                        t["decision_question"] = next_task.get("decision_question", last_summary)
+                        emit_event("needs_decision", t["id"], t["decision_question"], notify=True)
                     elif outcome == "needs_elevation":
                         t["status"] = "needs_elevation"
+                        emit_event("needs_elevation", t["id"], last_summary, notify=True)
                     elif outcome == "quota":
                         t["status"] = "quota_wait"
+                        emit_event("quota", t["id"], "Rate/quota limit hit; auto-resuming after cooldown")
                     else:
                         # Bounded backoff on transient error
                         t["status"] = "quota_wait" if t["attempts"] < 12 else "failed"
+                        if t["status"] == "failed":
+                            emit_event("failed", t["id"], last_summary, notify=True)
                 break
         save_queue(cfg)
 
