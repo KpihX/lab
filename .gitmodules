@@ -1,12 +1,12 @@
 [submodule "assets/implementation-signatures-numeriques"]
 	path = assets/implementation-signatures-numeriques
-	url = git@github.com:KpihX/implementation-signatures-numeriques.git
+	url = git@gitlab.com:kpihx-academic/implementation-signatures-numeriques.git
 [submodule "assets/conversion-number-letters"]
 	path = assets/conversion-number-letters
-	url = git@github.com:KpihX/conversion-number-letters.git
+	url = git@gitlab.com:kpihx-academic/conversion-number-letters.git
 [submodule "assets/pseudo-writer"]
 	path = assets/pseudo-writer
-	url = git@github.com:KpihX/pseudo-writer.git
+	url = git@gitlab.com:kpihx-academic/pseudo-writer.git
 [submodule "raw/problem-solving-map"]
 	path = raw/problem-solving-map
 	url = git@gitlab.com:kpihx-academic/k-x/problem-solving-map.git
