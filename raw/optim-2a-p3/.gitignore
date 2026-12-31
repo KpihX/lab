@@ -1,0 +1,18 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Linux masterclass generated assets (audio, renders, manifests)
+media/linux_masterclass/audio/
+media/linux_masterclass/parts/
+media/linux_masterclass/manifest.json
+media/linux_masterclass/concat_list.txt
+media/linux_masterclass/chapters.txt
+media/linux_masterclass/LinuxMasterclass_Final.mp4

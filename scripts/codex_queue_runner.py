@@ -355,7 +355,9 @@ def main() -> None:
                         emit_event("needs_elevation", t["id"], last_summary, notify=True)
                     elif outcome == "quota":
                         t["status"] = "quota_wait"
-                        emit_event("quota", t["id"], "Rate/quota limit hit; auto-resuming after cooldown")
+                        emit_event(
+                            "quota", t["id"], "Rate/quota limit hit; auto-resuming after cooldown"
+                        )
                     else:
                         # Bounded backoff on transient error
                         t["status"] = "quota_wait" if t["attempts"] < 12 else "failed"

@@ -19,6 +19,7 @@ lab/
 ├── src/lab/       # installable package
 ├── scripts/       # durable scientific scripts (uv run)
 ├── nbs/           # notebooks (local / Colab / Kaggle)
+├── raw/           # high-potential staging projects/components to review and integrate into the lab toolbox
 ├── assets/        # local data and results (gitignored)
 ├── docs/          # project docs (e.g. Kaggle workflow)
 ├── Makefile
@@ -97,4 +98,4 @@ Kaggle kernels / datasets / mounts / outputs: see [`docs/KAGGLE.md`](docs/KAGGLE
 
 ## Gitignore
 
-`assets/` and `dist/` are ignored. `nbs/` stays tracked. `.venv/` is local-only.
+`assets/` and `dist/` are ignored. `nbs/` and `raw/` stay tracked (`raw/` holds high-potential staging code awaiting integration into `src/lab/`). `.venv/` is local-only.

@@ -1,0 +1,445 @@
+/* Fichier style.css */
+
+/* Author: Emmanuel Gobet 
+    Ecole polytechnique
+    Cours: APM-3X061
+    Date: mars 2025 */
+
+p.important{
+    background: 
+        /* url("img/bright-button-apple.png") 1% 50% no-repeat,*/
+        url("img/light-bulb-apple.png") 1% 50% no-repeat,
+        url("img/backhand-index-pointing-up-apple.png") 5% 50% no-repeat,
+        rgb(159,197,232); /* couleur de fond */
+    background-size: 30px 30px; /* Définit la largeur et la hauteur */
+    border-top: 2px solid #aeb8de;
+    border-bottom: 2px solid #aeb8de;
+    padding: 1em 1em 1em 6em;
+    font-weight: bold
+}
+
+
+<style>
+.prompt{
+    display: none;
+}
+
+html, body {
+        font-size: 18px !important;
+    }
+
+.rouge {
+    color: rgb(194,22,22); 
+    font-weight: normal; 
+}
+
+.rougebf {
+    color: rgb(194,22,22); 
+    font-weight: bold; /* pour mettre en evidence en rouge*/
+}
+
+.bleu {
+    color: blue;
+    font-weight: normal; 
+}
+
+.bleubf {
+    color: blue; 
+    font-weight: bold; /* pour mettre en evidence en bleu*/
+}
+
+/* ----------------------- LES TITRES -----------------------  */
+.titre1 {
+    text-align: center; font-size: 2em; font-weight: bold; color: black;
+    position: relative; margin: 15px 0px 5px 0px; padding: 20px 0; line-height: 1.2;}
+
+.titre1::before,
+.titre1::after {
+    content: ""; display: block; height: 8px; background-color: rgb(0,62,92);
+    width: 100%; position: absolute; left: 0;}
+
+.titre1::before {
+    top: 0px; }
+
+.titre1::after {
+    bottom: 0px; }
+
+.titre2 {
+    text-align: center; font-size: 2em; font-weight: bold; color: black;
+    position: relative; margin: 15px 0px 5px 0px; padding: 20px 0; line-height: 1.2;}
+
+.titre2::before,
+.titre2::after {
+    content: ""; display: block; height: 5px; background-color: rgb(76,119,140);
+    width: 100%; position: absolute; left: 0; }
+
+.titre2::before {
+    top: 0px; }
+
+.titre2::after {
+    bottom: 0px; }
+
+.titre3 {
+    text-align: center; font-size: 2em; font-weight: bold; color: black;
+    position: relative; margin: 15px 0px 5px 0px; padding: 20px 0; line-height: 1.2;}
+
+.titre3::before,
+.titre3::after {
+    content: ""; display: block; height: 3px; background-color: rgb(147,196,125);
+    width: 100%; position: absolute; left: 0;
+}
+
+.titre3::before {
+    top: 0px; }
+
+.titre3::after {
+    bottom: 0px; }
+
+.titre {
+    text-align: justify; 
+    }
+    .titre::before {
+    <div style="background-color: rgb(0, 62, 92); height:10px; margin: 25px, 0px;"></div>
+    }
+    .titre::after {
+    background-color: rgb(0, 62, 92); height:10px; margin: 25px, 0px; }
+
+/* ----------------------- LES SEPARATIONS -----------------------  */
+.barre{
+    background-color: rgb(0, 62, 92); height:8px; margin: 25px, 0px; }
+
+/* ----------------------- LES PUCES DES LISTES -----------------------  */
+.puce-rouge {
+    list-style: none; /* Supprime les anciennes puces */
+    padding-left: 0; /* Supprime l'espace par défaut */
+}
+
+.puce-rouge li {
+    display: block;
+    position: relative;
+    padding-left: 20px; /* Crée un espace pour la puce */
+}
+
+.puce-rouge li::before {
+    content: ""; 
+    position: absolute;
+    left: 0;
+    top: 8px; /* Ajuste l'alignement vertical */
+    width: 10px; 
+    height: 10px; 
+    background-color: rgb(194,22,22); /* Couleur rouge */
+    border-radius: 50%; /* Rend la puce circulaire */
+}
+
+.puce-bleu {
+    list-style: none; /* Supprime les anciennes puces */
+    padding-left: 0; /* Supprime l'espace par défaut */
+}
+
+.puce-bleu li {
+    margin-top: 0px !important;
+    display: block;
+    position: relative;
+    padding-left: 20px; /* Crée un espace pour la puce */
+}
+
+.puce-bleu li::before {
+    content: ""; 
+    position: absolute;
+    left: 0;
+    top: 8px; /* Ajuste l'alignement vertical */
+    width: 10px; 
+    height: 10px; 
+    background-color: blue; /* Couleur bleu */
+    border-radius: 50%; /* Rend la puce circulaire */
+}
+
+.puce-vert {
+    list-style: none; /* Supprime les anciennes puces */
+    padding-left: 0; /* Supprime l'espace par défaut */
+}
+
+.puce-vert li {
+    display: block;
+    position: relative;
+    padding-left: 20px; /* Crée un espace pour la puce */
+}
+
+.puce-vert li::before {
+    content: ""; 
+    position: absolute;
+    left: 0;
+    top: 8px; /* Ajuste l'alignement vertical */
+    width: 10px; 
+    height: 10px; 
+    background-color: rgb(106,168,79); /* Couleur verte */
+    border-radius: 50%; /* Rend la puce circulaire */
+}
+
+.puce-jaune {
+    list-style: none; /* Supprime les anciennes puces */
+    padding-left: 0; /* Supprime l'espace par défaut */
+}
+
+.puce-jaune li {
+    display: block;
+    position: relative;
+    padding-left: 20px; /* Crée un espace pour la puce */
+}
+
+.puce-jaune li::before {
+    content: ""; 
+    position: absolute;
+    left: 0;
+    top: 8px; /* Ajuste l'alignement vertical */
+    width: 10px; 
+    height: 10px; 
+    background-color: rgb(217,167,16); /* Couleur jaune */
+    border-radius: 50%; /* Rend la puce circulaire */
+}
+
+.liste-roman {
+    list-style: none; /* Supprime les puces par défaut */
+    counter-reset: list-counter; /* Initialise un compteur */
+    padding-left: 0; /* Évite les décalages inutiles */
+}
+
+.liste-roman li {
+    display: block;
+    list-style-position : outside;
+    counter-increment: list-counter; /* Incrémente le compteur */
+}
+
+.liste-roman li::before {
+    content: counter(list-counter, lower-roman) ") "; /* Ajoute le numéro en chiffres romains */
+    min-width: 20px; /* Réserve un espace fixe pour les numéros */
+    font-weight: bold;
+    margin-right: 8px;
+    text-align: right;
+    display: inline-block;
+}
+        
+/* ----------------------- LES ENVIRONNEMENTS MATHEMATIQUES -----------------------  */
+div.DoIt {    
+	background: 
+        url("img/thinking-face-apple.png") 6% 50% no-repeat,
+        url("img/writing-hand-apple.png") 1% 50% no-repeat,
+        rgb(201,225,190); /* couleur de fond */
+	background-size: 30px 30px; /* Définit la largeur et la hauteur */
+    border-left: 10px solid #a90e05;
+	padding: 0.5em 0.5em 0.5em 7em;
+    }
+    .DoIt:before {
+	content: "A faire.";
+	color:#a90e05;
+	font-weight: bold;
+	font-style: normal;
+    }
+
+div.brain {    
+    background: 
+        url("img/exploding-head-apple.png") 6% 50% no-repeat,
+        url("img/writing-hand-apple.png") 1% 50% no-repeat,
+        rgb(201,225,190); /* couleur de fond */
+    background-size: 30px 30px; /* Définit la largeur et la hauteur */
+    border-left: 10px solid #a90e05;
+    padding: 0.5em 0.5em 0.5em 7em;
+    }
+    .brain:before {
+    content: "Exercice remue-méninges.";
+    color:#a90e05;
+    font-weight: bold;
+    font-style: normal;
+    }
+
+.prop { /* pour une jolie présentation de Proposition */
+    border:solid 2px; 
+    border-radius:8px; 
+    padding: 6px 8px 6px 8px; 
+    margin-top: 12px; 
+    border-color:rgb(0, 62, 92, 0.5); 
+    background-color:rgb(241,221,221);
+    text-align: justify; 
+    }
+    .prop:before {
+    content: "Proposition.";
+	color: blue;
+	font-weight: bold;
+	font-style: normal;
+    }
+
+.lem { /* pour une jolie présentation de Lemme */
+    border:solid 2px; 
+    border-radius:8px; 
+    padding: 6px 8px 6px 8px; 
+    margin-top: 12px; 
+    border-color:rgb(0, 62, 92, 0.5); 
+    background-color:rgb(241,221,221);
+    text-align: justify; 
+    }
+    .lem:before {
+    content: "Lemme.";
+	color: blue;
+	font-weight: bold;
+	font-style: normal;
+    }
+
+.propri {  /* pour une jolie présentation de Propriété */
+    border:solid 2px; 
+    border-radius:8px; 
+    padding: 6px 8px 6px 8px; 
+    margin-top: 12px; 
+    border-color:rgb(0, 62, 92, 0.5); 
+    background-color:rgb(241,221,221);
+    text-align: justify; 
+    }
+    .propri:before {
+    content: "Propriété.";
+    color: blue;
+    font-weight: bold;
+    font-style: normal;
+    }
+
+.propris { /* pour une jolie présentation de Propriétés */
+    border:solid 2px; 
+    border-radius:8px; 
+    padding: 6px 8px 6px 8px; 
+    margin-top: 12px; 
+    border-color:rgb(0, 62, 92, 0.5); 
+    background-color:rgb(241,221,221);
+    text-align: justify; 
+    }
+    .propris:before {
+    content: "Propriétés.";
+    color: blue;
+    font-weight: bold;
+    font-style: normal;
+    }
+
+.defi { /* pour une jolie présentation de Définition */
+    border:solid 2px; 
+    border-radius:8px; 
+    padding: 6px 8px 6px 8px; 
+    margin-top: 12px; 
+    border-color:rgb(0, 62, 92, 0.5); 
+    background-color:rgb(241,221,221);
+    text-align: justify; 
+    }
+    .defi:before {
+    content: "Définition.";
+    color: blue;
+    font-weight: bold;
+    font-style: normal;
+    }
+
+.thm { /* pour une jolie présentation de Théorème */
+    border:solid 2px; 
+    border-radius:8px; 
+    padding: 6px 8px 6px 8px; 
+    margin-top: 12px; 
+    border-color:rgb(0, 62, 92, 0.5); 
+    background-color:rgb(241,221,221);
+    text-align: justify; 
+    }
+    .thm:before {
+    content: "Théorème.";
+	color: blue;
+	font-weight: bold;
+	font-style: normal;
+    }
+
+.exo { /* pour une jolie présentation de Exercice */
+    border:solid 2px; 
+    border-radius:8px; 
+    padding: 6px 8px 6px 8px; 
+    margin-top: 12px; 
+    border-color:rgb(0, 62, 92, 0.5); 
+    background: url('img/writing-hand-apple.png') 1% 2% no-repeat #dbe0ef;
+    background-size: 30px 30px; /* Définit la largeur et la hauteur */
+    padding: 1em 1em 1em 3em;
+    text-align: justify; 
+    }
+    .exo:before {
+    content: "Exercice.";
+	color: blue;
+	font-weight: bold;
+	font-style: normal;
+    }
+
+.wooclap { /* pour un sondage interactif wooclap */
+    border:solid 2px; 
+    border-radius:8px; 
+    padding: 6px 8px 6px 8px; 
+    margin-top: 12px; 
+    border-color:rgb(0, 62, 92, 0.5); 
+    background-color:rgb(159,197,232);
+    text-align: left; 
+    }
+    .wooclap::before {
+    content: "Allez sur wooclap.com code APM3X061";
+    display: block;
+    text-align: center;
+    color: blue;
+    font-weight: bold;
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.attention { /* pour une jolie présentation d'un point d'attention */
+    border:solid 2px; 
+    border-radius:8px; 
+    padding: 6px 8px 6px 8px; 
+    margin-top: 12px; 
+    border-color:rgb(0, 62, 92, 0.5); 
+    background: url('img/warning-apple.png') 1% 5% no-repeat #dbe0ef;
+    background-size: 30px 30px; /* Définit la largeur et la hauteur */
+    padding: 1em 1em 1em 4em;
+    text-align: justify; 
+    }
+    .attention:before {
+    content: "Attention.";
+    color: blue;
+    font-weight: bold;
+    font-style: normal;
+    }
+
+.exemple { /* pour une jolie présentation de Exemple */
+    border:solid 2px; 
+    border-radius:8px; 
+    padding: 6px 8px 6px 8px; 
+    margin-top: 12px; 
+    border-color:rgb(0, 62, 92, 0.5); 
+    background-color:rgb(236,244,233);
+    text-align: justify; 
+    }
+    .exemple:before {
+    content: "Exemple.";
+    color: blue;
+    font-weight: bold;
+    font-style: normal;
+    }
+
+.preuve { /* pour une jolie présentation de Preuve */
+    border:solid 2px; 
+    border-radius:8px; 
+    padding: 16px 8px 6px 8px; 
+    margin-top: 12px; 
+    margin-left: 50px; 
+    border-color:rgb(0, 62, 92, 0.5); 
+    background-color:rgb(251, 251, 251);
+    }
+    .preuve:before {
+    content: "Preuve.";
+	color:#a90e05;
+	font-weight: bold;
+	font-style: normal;
+    }
+    .preuve:after {
+    content: "CQFD.";
+	color:#a90e05;
+	font-weight: bold;
+	font-style: normal;
+    }
+
+</div>
+</style>

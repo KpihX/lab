@@ -33,6 +33,7 @@
 ### Assets vs notebooks
 - `assets/` is gitignored (local inputs / results). Prefer `assets/inputs/` for dataset sources and `assets/outputs/` for kernel run artefacts.
 - `nbs/` is tracked. Keep notebooks; do not put heavy artefacts under `nbs/`.
+- `raw/` is tracked and serves as the staging area for high-potential projects/components to review and progressively integrate into the `src/lab/` toolbox.
 - Kaggle ops for this lab: `docs/KAGGLE.md` (distill). Full CLI inventory: `k-ai/references/kaggle.md`.
 
 ### Workflow
